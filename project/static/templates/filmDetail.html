@@ -1,0 +1,58 @@
+{% extends "_layout.html"%}
+{% block filmDetail %}
+<div class="row">
+    <div class="col s6 m6">
+      <div class="card">
+        <div class="card-image">
+          <img src="{{film.imageUrl}}">
+          <span class="card-title">{{film.title}}</span>
+        </div>
+        <div class="card-content">
+          <p>{{film.country}}</p>
+          <p>Genres:
+                {% for genre in film.genre.all %}
+                    {{ genre.name }}
+                {% endfor %}
+          </p>
+          <p>{{film.dateCreation}}</p>
+          <p>Rating: 
+                {% for i in film.full_stars %}⭐{% endfor %}
+                {% for i in film.empty_stars %}☆{% endfor %}
+            </p>
+          <label>Description</label>
+          <p>{{film.description}}</p>
+          <a href="{% url 'updateFilmForm' film.id %}">Edit</a>
+        </div>
+      </div>
+      <h3>Reviews ({{ reviews.count }})</h3>
+      {% for review in reviews%}
+        <div class='card'>
+          <div class="card-content">
+            <span class="card-title">{{ review.username }}</span>
+            <p>{{ review.text }}</p>
+            <p class="grey-text">{{ review.create_at|date:"d.m.Y H:i" }}</p>
+          </div>
+            <div class="card-action">
+              <form method='POST' action="{% url 'deletedReview' %}">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ review.id }}">
+                <input type="hidden" name="filmId" value="{{ film.id }}">
+                <button>Delete</button>
+              </form>
+            </div>
+        </div>
+      {% empty %}
+        <p>Reviews is empty.</p>
+      {% endfor %}
+      <form method="POST" action="{% url 'createReview'%}">
+        {% csrf_token %}
+        <input type="hidden" name="filmId" value='{{film.id}}'>
+        <div class="input-field">
+          <label>Your review</label><br>
+          {{reviewForm}}
+        </div>
+        <button class="btn" type="submit">Create review</button>
+      </form>
+    </div>
+</div>
+{% endblock filmDetail %}

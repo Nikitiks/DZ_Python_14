@@ -1,0 +1,40 @@
+{% extends "_layout.html" %}
+{% block form_film_update %}
+<h1>Update film form</h1>
+<form method="POST" enctype='multipart/form-data' action="{% url "updateFilm" %}">
+    {% csrf_token %}
+{% for field in form %}
+    {% if field.name == "rating_field" %}
+        <p class="range-field">
+            {{field}}
+        </p>
+    {% elif field.name == "image_field" %}
+        <div class="row">
+            <div class="file-field input-field">
+                <div class="btn">
+                    <span>{{field.label}}</span>
+                    {{field}}
+                </div>
+                <div class="file-path-wrapper">
+                    <input class="file-path validate" type="text">
+                </div>
+            </div>
+        </div>
+    {% elif field.name == "id"%}
+        {{field}}
+    {% else %}
+        <div class="row">
+            <div class="input-field col s12">
+                {{field}}
+                <label for="{{field.id_for_label}}">{{field.label}}</label>
+                <span class="helper-text" data-error="{% for error in field.errors %}
+                {{error}}
+                {% endfor %}
+                "data-success="right">{{field.help_text}}</span>
+            </div>
+        </div>
+    {% endif %}
+{% endfor %}
+<button type="submit" class="waves-effect waves-light btn"><i class="material-icons left">login</i>Update</button>
+</form>
+{% endblock form_film_update %}

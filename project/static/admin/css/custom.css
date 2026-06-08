@@ -1,0 +1,22 @@
+:root {
+    --primary: #1a237e;
+    --secondary: #283593;
+}
+
+#header {
+    background: var(--primary);
+}
+
+.module h2, .module caption {
+    background: var(--secondary);
+}
+
+#branding h1 {
+    color: #fff;
+    font-weight: bold;
+}
+
+.button, input[type=submit], input[type=button] {
+    background: var(--primary);
+    border-radius: 4px;
+}

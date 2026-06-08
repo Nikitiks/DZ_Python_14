@@ -1,0 +1,60 @@
+{% extends "_layout.html" %}
+{% block filmsPage %}
+<form action="{% url 'indexPage' %}" method="GET">
+<label>Sort:</label>
+<p>
+    <label>By title
+        <input type="checkbox" name="sortByTitle" class="filled-in"
+            {% if request.GET.sortByTitle %}checked{% endif %} />
+        <span>By title</span>
+    </label>
+</p>
+<p>
+    <label>By rating
+        <input type="checkbox" name="sortByRating" class="filled-in"
+            {% if request.GET.sortByRating %}checked{% endif %} />
+        <span>By rating</span>
+    </label>
+</p>
+<p>
+    <label>By date
+        <input type="checkbox" name="sortByDate" class="filled-in"
+            {% if request.GET.sortByDate %}checked{% endif %} />
+        <span>By date</span>
+    </label>
+</p>
+<button type="submit">Sort</button>
+</form>
+{% for film in films%}
+<div class="row">
+    <div class="card col s4">
+        <div class="card-image waves-effect waves-block waves-light">
+            <img class="activator" src="{{film.imageUrl}}">
+        </div>
+        <div class="card-content">
+            <span class="card-title activator grey-text text-darken-4">{{film.title}}<i class="material-icons right">more_vert</i></span>
+            <p><a href={% url "getFilm" film.id %}>Detail</a></p>
+        </div>
+        <div class="card-reveal">
+            <span class="card-title grey-text text-darken-4">{{film.title}}<i class="material-icons right">close</i></span>
+            <p>Country: {{film.country}}</p>
+            <p>Genres:
+                {% for genre in film.genre.all %}
+                    {{ genre.name }}
+                {% endfor %}
+            </p>
+            <p>Create at: {{film.dateCreation}}</p>
+            <p>Rating: 
+                {% for i in film.full_stars %}⭐{% endfor %}
+                {% for i in film.empty_stars %}☆{% endfor %}
+            </p>
+            <form method="POST" action="{% url 'deleteFilm'%}">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ film.id }}">
+                <button type="submit" class="waves-effect waves-light btn">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock filmsPage %}
